@@ -9,7 +9,7 @@ var SITE = {
   whatsappDisplay: "012 603 0200",
   whatsappUrl: "https://wa.me/60126030200",
   email: "enquiry@firepath.com.my",
-  address: ["4744, Jln Sri Putri 5,", "Tmn Putri,", "81000 Kulai, Johor."],
+  address: ["39, Lorong Isimail 2,", "Taman Kulai,", "81000 Kulai, Johor Darul Ta'zim"],
   nav: [
     { page: "home", href: "/", label: "Home" },
     { page: "products", href: "/products", label: "Products" },
