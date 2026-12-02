@@ -2,7 +2,7 @@
 
 Static site for Firepath Sdn. Bhd. Open `index.html` in a browser (double-click the file, or drag it into a browser window). No install step and no local server are required.
 
-Pages: `index.html` (Home), `products.html`, `gallery.html`, `resources.html`, `about.html`, `contact.html`.
+Pages: `index.html` (Home), `products.html`, `gallery.html`, `resources.html`, `about.html`, `contact.html`. On the live site those open without the `.html`, for example `https://firepath.com.my/products`. The files keep the `.html` name because GitHub Pages serves `/products` from `products.html`. Links in the pages use those clean paths.
 
 ## Shared template
 

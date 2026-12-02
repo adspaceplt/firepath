@@ -11,12 +11,12 @@ var SITE = {
   email: "enquiry@firepath.com.my",
   address: ["4744, Jln Sri Putri 5,", "Tmn Putri,", "81000 Kulai, Johor."],
   nav: [
-    { page: "home", href: "index.html", label: "Home" },
-    { page: "products", href: "products.html", label: "Products" },
-    { page: "gallery", href: "gallery.html", label: "Gallery" },
-    { page: "resources", href: "resources.html", label: "Resources" },
-    { page: "about", href: "about.html", label: "About" },
-    { page: "contact", href: "contact.html", label: "Contact" }
+    { page: "home", href: "/", label: "Home" },
+    { page: "products", href: "/products", label: "Products" },
+    { page: "gallery", href: "/gallery", label: "Gallery" },
+    { page: "resources", href: "/resources", label: "Resources" },
+    { page: "about", href: "/about", label: "About" },
+    { page: "contact", href: "/contact", label: "Contact" }
   ],
   // An empty url renders a dimmed "to be added" icon instead of a link.
   social: [
@@ -29,6 +29,14 @@ var SITE = {
 };
 
 (function () {
+  // GitHub Pages serves /products from products.html. Drop a bookmarked .html
+  // from the address bar without reloading.
+  var path = location.pathname;
+  if (/\.html$/i.test(path) && history.replaceState) {
+    var clean = path.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "") || "/";
+    history.replaceState(null, "", clean + location.search + location.hash);
+  }
+
   var ICONS = {
     whatsapp: '<path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3.5 20.5l1.4-4.2a8.6 8.6 0 1 1 15.6-4.7z"/><path d="M9.2 8.4c.2-.4.5-.5.8-.5h.5l1 2.2-.8 1c.5 1.1 1.4 2 2.5 2.5l1-.8 2.2 1v.5c0 .3-.1.6-.5.8-.7.4-1.6.5-2.6.1a7.5 7.5 0 0 1-4.2-4.2c-.4-1-.3-1.9.1-2.6z"/>',
     email: '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/>',
@@ -54,7 +62,7 @@ var SITE = {
     return (
       '<header class="site-header">' +
         '<div class="wrap header-row">' +
-          '<a class="brand" href="index.html" aria-label="Firepath home">' +
+          '<a class="brand" href="/" aria-label="Firepath home">' +
             '<img src="assets/firepath-logo-reversed.png" alt="Firepath" width="1100" height="207">' +
           "</a>" +
           '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">' +
